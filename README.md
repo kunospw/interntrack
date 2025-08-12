@@ -19,10 +19,6 @@ A beautiful, interactive web application to track your internship applications, 
 
 [Add your deployed URL here when ready]
 
-## 📱 Screenshots
-
-[Add screenshots of your application here]
-
 ## 🛠️ Technologies Used
 
 - **HTML5**: Semantic markup and structure
@@ -127,22 +123,9 @@ Contributions are welcome! Feel free to:
 4. Push to the branch (`git push origin feature/AmazingFeature`)
 5. Open a Pull Request
 
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## 🙏 Acknowledgments
 
 - [SweetAlert2](https://sweetalert2.github.io/) for beautiful notifications
 - Inspired by the frustration of using plain spreadsheets for application tracking
 - Built with love for fellow job seekers who deserve better tools
-
-## 📞 Contact
-
-**Your Name** - [your.email@example.com](mailto:your.email@example.com)
-
-Project Link: [https://github.com/yourusername/internship-tracker](https://github.com/yourusername/internship-tracker)
-
----
-
-*Made with ❤️ because spreadsheets just weren't cutting it anymore!*
