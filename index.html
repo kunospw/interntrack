@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Internship Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Internship Tracker</h1>
+            <p>Track your applications, interviews, and offers in one place</p>
+        </div>
+
+        <div class="controls">
+            <div class="form-group">
+                <label for="company">Company</label>
+                <input type="text" id="company" placeholder="Enter company name" />
+            </div>
+
+            <div class="form-group">
+                <label for="position">Position</label>
+                <input type="text" id="position" placeholder="Enter position title" />
+            </div>
+
+            <div class="form-group">
+                <label for="status">Status</label>
+                <select id="status">
+            <option value="Applied">Applied</option>
+            <option value="Interview">Interview</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+            <option value="Withdrawn">Withdrawn</option>
+          </select>
+            </div>
+
+            <div class="form-group">
+                <label for="priority">Priority</label>
+                <select id="priority">
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+            </div>
+
+            <div class="form-group">
+                <label for="location">Location</label>
+                <input type="text" id="location" placeholder="City, State" />
+            </div>
+
+            <div class="form-group">
+                <label for="salary">Salary</label>
+                <input type="text" id="salary" placeholder="$50,000" />
+            </div>
+
+            <div class="form-group">
+                <label for="appliedDate">Applied Date</label>
+                <input type="date" id="appliedDate" />
+            </div>
+
+            <div class="form-group">
+                <label>&nbsp;</label>
+                <button class="btn btn-primary" onclick="addApplication()">
+            Add Application
+          </button>
+            </div>
+
+            <div class="filter-controls">
+                <div class="form-group">
+                    <label for="filterStatus">Filter by Status</label>
+                    <select id="filterStatus" onchange="filterTable()">
+              <option value="">All Statuses</option>
+              <option value="Applied">Applied</option>
+              <option value="Interview">Interview</option>
+              <option value="Offer">Offer</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Withdrawn">Withdrawn</option>
+            </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="filterPriority">Filter by Priority</label>
+                    <select id="filterPriority" onchange="filterTable()">
+              <option value="">All Priorities</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+                </div>
+
+                <div class="form-group">
+                    <label>&nbsp;</label>
+                    <button class="btn btn-primary" onclick="exportData()">
+              Export JSON
+            </button>
+                </div>
+
+                <div class="form-group">
+                    <label>&nbsp;</label>
+                    <input type="file" id="importFile" accept=".json" class="hidden-file-input" onchange="importData(event)" title="Import JSON file" />
+                    <button class="btn btn-primary" onclick="document.getElementById('importFile').click()">
+              Import JSON
+            </button>
+                </div>
+
+                <div class="form-group">
+                    <label>&nbsp;</label>
+                    <button class="btn btn-primary" onclick="openJSONEditor()">
+              Edit JSON
+            </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table id="internshipTable">
+                <thead>
+                    <tr>
+                        <th onclick="sortTable(0)">Company</th>
+                        <th onclick="sortTable(1)">Position</th>
+                        <th onclick="sortTable(2)">Status</th>
+                        <th onclick="sortTable(3)">Priority</th>
+                        <th onclick="sortTable(4)">Location</th>
+                        <th onclick="sortTable(5)">Salary</th>
+                        <th onclick="sortTable(6)">Applied Date</th>
+                        <th onclick="sortTable(7)">Notes</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Sample data will be inserted here -->
+                </tbody>
+            </table>
+
+            <div id="emptyState" class="empty-state">
+                <h3>No applications yet</h3>
+                <p>
+                    Start tracking your internship applications by adding your first entry above!
+                </p>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number" id="totalApps">0</div>
+                <div class="stat-label">Total Applications</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="interviewCount">0</div>
+                <div class="stat-label">Interviews</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="offerCount">0</div>
+                <div class="stat-label">Offers</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="responseRate">0%</div>
+                <div class="stat-label">Response Rate</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JSON Editor Modal -->
+    <div id="jsonModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit JSON Data</h2>
+                <span class="close" onclick="closeJSONEditor()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Edit your internship applications data directly in JSON format:</p>
+                <textarea id="jsonEditor" placeholder="JSON data will appear here..."></textarea>
+                <div class="json-actions">
+                    <button class="btn btn-primary" onclick="formatJSON()">
+              Format JSON
+            </button>
+                    <button class="btn btn-primary" onclick="validateJSON()">
+              Validate
+            </button>
+                    <button class="btn btn-primary" onclick="saveJSONData()">
+              Save Changes
+            </button>
+                    <button class="btn btn-danger" onclick="closeJSONEditor()">
+              Cancel
+            </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
