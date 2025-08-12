@@ -17,7 +17,7 @@ A beautiful, interactive web application to track your internship applications, 
 
 ## 🚀 Live Demo
 
-[Add your deployed URL here when ready]
+https://interntrackme.vercel.app
 
 ## 🛠️ Technologies Used
 
